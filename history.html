@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gas Price History — FuelMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+
+  <header class="sh-header">
+    <a href="index.html" class="sh-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/><path d="M14 6.5v2"/></svg>
+      FuelMap
+    </a>
+    <div class="sh-divider"></div>
+    <nav class="sh-nav">
+      <a href="index.html" class="sh-nav-tab">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Map
+      </a>
+      <a href="history.html" class="sh-nav-tab active">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        History
+      </a>
+      <a href="news.html" class="sh-nav-tab">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+        News
+      </a>
+    </nav>
+    <div class="sh-spacer"></div>
+    <span class="sh-tagline">Historical fuel price data · USD per gallon</span>
+  </header>
+
+  <div class="page-body">
+    <div class="page-title">Gas Price History</div>
+    <div class="page-subtitle">10-year historical average retail prices · Regular Unleaded unless noted · Sources: EIA, GlobalPetrolPrices, IEA</div>
+
+    <!-- Controls -->
+    <div class="hist-controls">
+      <div class="hist-control-group">
+        <label class="ctrl-label">Country</label>
+        <div class="select-wrap-hist">
+          <select id="countrySelect"></select>
+        </div>
+      </div>
+      <div class="hist-control-group">
+        <label class="ctrl-label">Fuel Type</label>
+        <div class="fuel-toggle">
+          <button class="fuel-btn active" data-fuel="regular">Regular</button>
+          <button class="fuel-btn" data-fuel="premium">Premium</button>
+          <button class="fuel-btn" data-fuel="diesel">Diesel</button>
+        </div>
+      </div>
+      <div class="hist-control-group">
+        <label class="ctrl-label">Compare</label>
+        <div class="select-wrap-hist">
+          <select id="compareSelect">
+            <option value="">— None —</option>
+          </select>
+        </div>
+      </div>
+      <div class="hist-control-group">
+        <label class="ctrl-label">Range</label>
+        <div class="range-toggle">
+          <button class="range-btn" data-years="3">3Y</button>
+          <button class="range-btn" data-years="5">5Y</button>
+          <button class="range-btn active" data-years="10">10Y</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div id="chartTitle" class="chart-title">United States — Regular Unleaded</div>
+          <div id="chartSubtitle" class="chart-subtitle">Annual average retail price · USD per gallon</div>
+        </div>
+        <div id="chartBadges" class="chart-badges"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+      </div>
+      <div class="chart-source">
+        Sources:
+        <a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener">U.S. EIA</a> ·
+        <a href="https://www.globalpetrolprices.com/gasoline_prices/" target="_blank" rel="noopener">GlobalPetrolPrices</a> ·
+        <a href="https://www.iea.org/data-and-statistics" target="_blank" rel="noopener">IEA</a>
+      </div>
+    </div>
+
+    <!-- Key events timeline -->
+    <div class="events-section">
+      <div class="events-title">Key Price Events</div>
+      <div id="eventsList" class="events-list"></div>
+    </div>
+
+    <!-- Stats row -->
+    <div id="statsRow" class="stats-row"></div>
+
+    <!-- Country grid -->
+    <div class="section-heading">All Countries — Current vs. 5-Year Average</div>
+    <div id="countryGrid" class="country-grid"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
